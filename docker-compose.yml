@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DB_PATH=/data/taskflow.db
+      - NODE_ENV=production
+    volumes:
+      - taskflow-data:/data
+
+volumes:
+  taskflow-data:
